@@ -1,0 +1,24 @@
+TagMason Third-Party Notices
+============================
+
+ID3TagEditor 5.5.0
+Copyright © 2017 Fabrizio Duroni
+Licensed under the MIT License.
+Source: https://github.com/chicio/ID3TagEditor
+License: Licenses/ID3TagEditor-MIT.txt
+
+TagLibSwift 0.2.0-rc.1
+Copyright © 2025 Jeonghwan Lee
+Licensed under the MIT License.
+Source: https://github.com/jeonghi/TagLibSwift
+License: Licenses/TagLibSwift-MIT.txt
+
+TagLib 2.3.1
+Copyright © 2002–2026 TagLib contributors
+Licensed under the GNU Lesser General Public License version 2.1.
+Source: https://taglib.org and https://github.com/taglib/taglib
+License: Licenses/TagLib-LGPL-2.1.txt
+
+TagMason links TagLib into the separately packaged TagMasonCore framework.
+The application does not restrict reverse engineering for debugging changes to
+TagLib. Exact dependency revisions are recorded in Package.resolved.

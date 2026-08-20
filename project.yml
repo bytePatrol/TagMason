@@ -1,0 +1,95 @@
+name: TagMason
+options:
+  bundleIdPrefix: com.ryan
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "26.0"
+  createIntermediateGroups: true
+packages:
+  ID3TagEditor:
+    url: https://github.com/chicio/ID3TagEditor.git
+    exactVersion: 5.5.0
+  TagLibSwift:
+    url: https://github.com/jeonghi/TagLibSwift.git
+    exactVersion: 0.2.0-rc.1
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    MARKETING_VERSION: "1.3.0"
+    CURRENT_PROJECT_VERSION: "9"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  TagMasonCore:
+    type: framework
+    platform: macOS
+    sources:
+      - path: TagMason/Models
+      - path: TagMason/Metadata
+      - path: TagMason/Services
+    dependencies:
+      - package: ID3TagEditor
+      - package: TagLibSwift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ryan.TagMasonCore
+        PRODUCT_NAME: TagMasonCore
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_STRICT_CONCURRENCY: complete
+        SWIFT_OBJC_INTEROP_MODE: objcxx
+  TagMason:
+    type: application
+    platform: macOS
+    sources:
+      - path: TagMason
+        excludes:
+          - Models
+          - Metadata
+          - Services
+    dependencies:
+      - target: TagMasonCore
+    entitlements:
+      path: TagMason/TagMason.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.files.user-selected.read-write: true
+        com.apple.security.files.bookmarks.app-scope: true
+        com.apple.security.network.client: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ryan.TagMason
+        PRODUCT_NAME: TagMason
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: TagMason/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_APP_SANDBOX: YES
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_STRICT_CONCURRENCY: complete
+        SWIFT_OBJC_INTEROP_MODE: objcxx
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+  TagMasonTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: TagMasonTests
+    resources:
+      - path: TagMasonTests/Fixtures
+    dependencies:
+      - target: TagMasonCore
+      - package: TagLibSwift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ryan.TagMasonTests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_STRICT_CONCURRENCY: complete
+        SWIFT_OBJC_INTEROP_MODE: objcxx
+schemes:
+  TagMason:
+    build:
+      targets:
+        TagMason: all
+        TagMasonTests: [test]
+    test:
+      targets:
+        - TagMasonTests

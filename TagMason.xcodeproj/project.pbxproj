@@ -1,0 +1,898 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0AB1153B392462ADAF5DB441 /* ID3TagEditor-MIT.txt in Resources */ = {isa = PBXBuildFile; fileRef = 62E9813E413948D2F665B514 /* ID3TagEditor-MIT.txt */; };
+		1320F8AF0D26E40EF3FDB2C0 /* music-video.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 28E1309E037D19A63A2B6669 /* music-video.mp4 */; };
+		184B84F6D687DE7B20EA08C9 /* SafeFileRenamer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BFC8AA01B1E86E787864677 /* SafeFileRenamer.swift */; };
+		1DDBADBA20F0391E54788725 /* SafeMP3MetadataWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E1563B91749BDDBF708159A /* SafeMP3MetadataWriter.swift */; };
+		27ABFA14D099E4D1EDAE620F /* MetadataLookupService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 874702036F6FCD342A6EFEBC /* MetadataLookupService.swift */; };
+		298996B5FBA3266E49BD3A40 /* SupportedMediaFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54A665B2B196748C18807AD7 /* SupportedMediaFormat.swift */; };
+		2BFF017E42ACF46798EE7ED8 /* TagToFilenameSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6B2BAFCB0EA10F77223E170 /* TagToFilenameSheet.swift */; };
+		34BEC50946B4513FF1988E28 /* SafeMP4MetadataWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9EE72633EB7A77F99633623 /* SafeMP4MetadataWriter.swift */; };
+		39310324F0E6D24F998F20DB /* MetadataLookupServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C702FE5841A7B9381DA4E6C /* MetadataLookupServiceTests.swift */; };
+		43C67890F86A50B6F3E72EAA /* ActionGroupEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10954A99E3CD2233392BE169 /* ActionGroupEngine.swift */; };
+		4D1ABA55F4F6D5CD3DFD343F /* AutoNumberingSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD4AE8458A4EC1A752A2D8EE /* AutoNumberingSheet.swift */; };
+		51332B14DD0C9F54F9F51C72 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0663E772F8A19A983C1BD0F4 /* Assets.xcassets */; };
+		5273C6DF58665AC041BC2A27 /* TagMasonCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D1EED16D6CE0BFFC09AC03A8 /* TagMasonCore.framework */; };
+		54F4F5804D64AD738606C389 /* ID3MetadataReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A53ACE27B763CB06BC40005E /* ID3MetadataReader.swift */; };
+		5524BA35A2426645E0C22B5F /* AudioPlaybackController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06BA89FFC289B0574B34AD4F /* AudioPlaybackController.swift */; };
+		567C7F71D454206721889E0C /* PowerToolEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 770C86BE225D1BB8AF6170AB /* PowerToolEngineTests.swift */; };
+		5AAF044ED06082F132AD4E3D /* TextActionsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E162A33DC50434C9B8CAED73 /* TextActionsSheet.swift */; };
+		5CDA8E1F6481D16DDE05D49F /* TagMasonDesign.swift in Sources */ = {isa = PBXBuildFile; fileRef = F08DA950B8A17164650F4529 /* TagMasonDesign.swift */; };
+		638274288CBEA8D3BEF7DF04 /* TagLibSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 48544F97599305FBB44DE124 /* TagLibSwift */; };
+		653068E8AC2746453BF28FBA /* AppPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9278E189A0E4EC799B2D67D1 /* AppPreferences.swift */; };
+		659C40BED77775C315475037 /* PendingChanges.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1961A1A951DDE10FDCDA4576 /* PendingChanges.swift */; };
+		6648B6B257669A2609AB8F12 /* AudioMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = 502788580EDE94549A61972C /* AudioMetadata.swift */; };
+		748455EF2644BAFB60ABB660 /* ActionGroupStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3E8763C8E2907474D5564A4 /* ActionGroupStore.swift */; };
+		74DBC35C10AD02BCB9AC6AFA /* MP4MetadataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4583F14AD5A537726846AE0C /* MP4MetadataProvider.swift */; };
+		76A14114D0C8B5C0D911A79E /* FilenameToTagSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57335C367B8FF6E9B40A05A /* FilenameToTagSheet.swift */; };
+		78236D065193006166B0D0A9 /* TagMasonCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D1EED16D6CE0BFFC09AC03A8 /* TagMasonCore.framework */; };
+		78F96E1E37CB90CAC6522948 /* ArtworkEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5925BC3383CCE27B71C9B4DF /* ArtworkEditor.swift */; };
+		8B3D64836F8BBC59503B43F9 /* Third-Party Notices.txt in Resources */ = {isa = PBXBuildFile; fileRef = 66001BFB68BDFFFEF2F6CB2A /* Third-Party Notices.txt */; };
+		8CF14F6D00E0805D20CDBF79 /* TagLibSwift-MIT.txt in Resources */ = {isa = PBXBuildFile; fileRef = 7CE36CCF78BF7A1CFD1205E8 /* TagLibSwift-MIT.txt */; };
+		9269F3567D5D30C3EE40D7A1 /* TagLibSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 7FFA3DE6AD83E24788A8D93E /* TagLibSwift */; };
+		95C48B28316AE3A7A83B5669 /* SelectionInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7A9C2FEBE06A669D08CEAA0 /* SelectionInspector.swift */; };
+		9D47E6ED1F170D62B118F216 /* LibraryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17AC31280F0F3D1487EDCD77 /* LibraryViewModel.swift */; };
+		9DB4154FD399BD0D51143FF2 /* AudioMetadataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = F149B51689CCE7028A792E7D /* AudioMetadataProvider.swift */; };
+		A42403FFADDF6E39057D2026 /* TagMasonCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = D1EED16D6CE0BFFC09AC03A8 /* TagMasonCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		AA4A112B91432E6EBE69FE7A /* EmbeddedArtwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = C07B2E3EB5428F277DF86D49 /* EmbeddedArtwork.swift */; };
+		ACF96865B78EC2809A93F3A9 /* MetadataScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCC6CF81FB41766302AB4692 /* MetadataScanner.swift */; };
+		AD65AF8F3D36C29008FF35EA /* MP3MetadataProviderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDACA1D8D2CE4AAB315CCE55 /* MP3MetadataProviderTests.swift */; };
+		AD7EE7C62AA0E2212646E15C /* TagMasonCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = D1EED16D6CE0BFFC09AC03A8 /* TagMasonCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		AEA0C8D26506698830A4901E /* ActionGroupsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18D139F1513E7522F9A244E8 /* ActionGroupsSheet.swift */; };
+		AEF91F91DA3AD9C399F5176D /* AudioMetadataWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9D9500F31E44E588D9E5D33 /* AudioMetadataWriter.swift */; };
+		B62E9844519C101C2AD7DA5A /* LibraryFilteringTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBEF0DBDE08AC41FAF7F819D /* LibraryFilteringTests.swift */; };
+		B7BD02C9BFC0CB2DDCD0EBA9 /* MetadataToolEngines.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01435D5A32B91A9C2A380B66 /* MetadataToolEngines.swift */; };
+		BC5DC392932777A91CFDD84F /* TagLib-LGPL-2.1.txt in Resources */ = {isa = PBXBuildFile; fileRef = 08EE47D7520C888E0AF7B799 /* TagLib-LGPL-2.1.txt */; };
+		BF3653E168452CC59BD08C2A /* MP3DiscoveryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E3C433AF646F9B628AB4C41 /* MP3DiscoveryService.swift */; };
+		C8905F4C5FCCEA1413BAB086 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3CB034AAD134D523E5AEF3E /* LibraryView.swift */; };
+		CB0A24E98DB57F8AE2E91183 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 150A60F9571CB5DE906E6C15 /* SettingsView.swift */; };
+		D438044EE59EEE16F8B28275 /* AudioFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9E320860B97F1EF907AEF82 /* AudioFile.swift */; };
+		D6F3EFF210C4CAF4D9CD07FA /* MP4MetadataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4375E28E31BC79C4708DEFF /* MP4MetadataTests.swift */; };
+		DDEDD6F9DFFDB47B301108E3 /* MP3MetadataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 796C1E7E2EFB91A20BC4310E /* MP3MetadataProvider.swift */; };
+		E33965ABA3C600089E3F13F6 /* ID3SupplementalTextReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83D697C9A7B602CB83221794 /* ID3SupplementalTextReader.swift */; };
+		EFB1E61FEFDBD761DFBB2105 /* MetadataLookupSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F61D2799BB7D0C6461C751AC /* MetadataLookupSheet.swift */; };
+		F1987B2C4EDAE68B68765754 /* TagMasonApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AFBECCFE931F60B647D447B /* TagMasonApp.swift */; };
+		F3C11BFEEE1381A44784BF5A /* ID3TagEditor in Frameworks */ = {isa = PBXBuildFile; productRef = FCF973A534EA41F16D19FFD1 /* ID3TagEditor */; };
+		F503EA5DC5160F910788CC0B /* LibraryCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE71C196FD5E06B25EC0FDBB /* LibraryCommands.swift */; };
+		F820B9A77A67DB35887DB2AB /* LibraryFiltering.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FD2665978F1E51AFAA8524E /* LibraryFiltering.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A138A5BF473379255BA4421E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0F332C81D1EE6AA966E75B40 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BA77B4F5989E5B01C305CCA5;
+			remoteInfo = TagMasonCore;
+		};
+		DBE5599FCB83B64046806454 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0F332C81D1EE6AA966E75B40 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BA77B4F5989E5B01C305CCA5;
+			remoteInfo = TagMasonCore;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		4C6D907F7E54BBE172F1D934 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				AD7EE7C62AA0E2212646E15C /* TagMasonCore.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C1E67741264D51469458732B /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				A42403FFADDF6E39057D2026 /* TagMasonCore.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		01435D5A32B91A9C2A380B66 /* MetadataToolEngines.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetadataToolEngines.swift; sourceTree = "<group>"; };
+		0663E772F8A19A983C1BD0F4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		06BA89FFC289B0574B34AD4F /* AudioPlaybackController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlaybackController.swift; sourceTree = "<group>"; };
+		08EE47D7520C888E0AF7B799 /* TagLib-LGPL-2.1.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "TagLib-LGPL-2.1.txt"; sourceTree = "<group>"; };
+		10954A99E3CD2233392BE169 /* ActionGroupEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionGroupEngine.swift; sourceTree = "<group>"; };
+		150A60F9571CB5DE906E6C15 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		17AC31280F0F3D1487EDCD77 /* LibraryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryViewModel.swift; sourceTree = "<group>"; };
+		18D139F1513E7522F9A244E8 /* ActionGroupsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionGroupsSheet.swift; sourceTree = "<group>"; };
+		1961A1A951DDE10FDCDA4576 /* PendingChanges.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PendingChanges.swift; sourceTree = "<group>"; };
+		1E1563B91749BDDBF708159A /* SafeMP3MetadataWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafeMP3MetadataWriter.swift; sourceTree = "<group>"; };
+		1E3C433AF646F9B628AB4C41 /* MP3DiscoveryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MP3DiscoveryService.swift; sourceTree = "<group>"; };
+		266CAF02623C2C250A56B3EA /* TagMasonTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TagMasonTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		28E1309E037D19A63A2B6669 /* music-video.mp4 */ = {isa = PBXFileReference; path = "music-video.mp4"; sourceTree = "<group>"; };
+		4583F14AD5A537726846AE0C /* MP4MetadataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MP4MetadataProvider.swift; sourceTree = "<group>"; };
+		4B7FB6F28CD87A6778529A72 /* TagMason.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TagMason.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4C702FE5841A7B9381DA4E6C /* MetadataLookupServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetadataLookupServiceTests.swift; sourceTree = "<group>"; };
+		502788580EDE94549A61972C /* AudioMetadata.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioMetadata.swift; sourceTree = "<group>"; };
+		54A665B2B196748C18807AD7 /* SupportedMediaFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportedMediaFormat.swift; sourceTree = "<group>"; };
+		5925BC3383CCE27B71C9B4DF /* ArtworkEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkEditor.swift; sourceTree = "<group>"; };
+		5AFBECCFE931F60B647D447B /* TagMasonApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagMasonApp.swift; sourceTree = "<group>"; };
+		5BFC8AA01B1E86E787864677 /* SafeFileRenamer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafeFileRenamer.swift; sourceTree = "<group>"; };
+		62E9813E413948D2F665B514 /* ID3TagEditor-MIT.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "ID3TagEditor-MIT.txt"; sourceTree = "<group>"; };
+		66001BFB68BDFFFEF2F6CB2A /* Third-Party Notices.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Third-Party Notices.txt"; sourceTree = "<group>"; };
+		770C86BE225D1BB8AF6170AB /* PowerToolEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerToolEngineTests.swift; sourceTree = "<group>"; };
+		796C1E7E2EFB91A20BC4310E /* MP3MetadataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MP3MetadataProvider.swift; sourceTree = "<group>"; };
+		7CE36CCF78BF7A1CFD1205E8 /* TagLibSwift-MIT.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "TagLibSwift-MIT.txt"; sourceTree = "<group>"; };
+		83D697C9A7B602CB83221794 /* ID3SupplementalTextReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ID3SupplementalTextReader.swift; sourceTree = "<group>"; };
+		852EC52D732EF50B11F27E54 /* TagMason.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TagMason.entitlements; sourceTree = "<group>"; };
+		8538B721C402DE71E77673D9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		874702036F6FCD342A6EFEBC /* MetadataLookupService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetadataLookupService.swift; sourceTree = "<group>"; };
+		8FD2665978F1E51AFAA8524E /* LibraryFiltering.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryFiltering.swift; sourceTree = "<group>"; };
+		9278E189A0E4EC799B2D67D1 /* AppPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPreferences.swift; sourceTree = "<group>"; };
+		A3CB034AAD134D523E5AEF3E /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		A53ACE27B763CB06BC40005E /* ID3MetadataReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ID3MetadataReader.swift; sourceTree = "<group>"; };
+		A9E320860B97F1EF907AEF82 /* AudioFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioFile.swift; sourceTree = "<group>"; };
+		B6B2BAFCB0EA10F77223E170 /* TagToFilenameSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagToFilenameSheet.swift; sourceTree = "<group>"; };
+		B7A9C2FEBE06A669D08CEAA0 /* SelectionInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionInspector.swift; sourceTree = "<group>"; };
+		BDACA1D8D2CE4AAB315CCE55 /* MP3MetadataProviderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MP3MetadataProviderTests.swift; sourceTree = "<group>"; };
+		C07B2E3EB5428F277DF86D49 /* EmbeddedArtwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmbeddedArtwork.swift; sourceTree = "<group>"; };
+		C9D9500F31E44E588D9E5D33 /* AudioMetadataWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioMetadataWriter.swift; sourceTree = "<group>"; };
+		C9EE72633EB7A77F99633623 /* SafeMP4MetadataWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafeMP4MetadataWriter.swift; sourceTree = "<group>"; };
+		CCC6CF81FB41766302AB4692 /* MetadataScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetadataScanner.swift; sourceTree = "<group>"; };
+		D1EED16D6CE0BFFC09AC03A8 /* TagMasonCore.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = TagMasonCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		DBEF0DBDE08AC41FAF7F819D /* LibraryFilteringTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryFilteringTests.swift; sourceTree = "<group>"; };
+		E162A33DC50434C9B8CAED73 /* TextActionsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextActionsSheet.swift; sourceTree = "<group>"; };
+		E4375E28E31BC79C4708DEFF /* MP4MetadataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MP4MetadataTests.swift; sourceTree = "<group>"; };
+		E57335C367B8FF6E9B40A05A /* FilenameToTagSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilenameToTagSheet.swift; sourceTree = "<group>"; };
+		F08DA950B8A17164650F4529 /* TagMasonDesign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagMasonDesign.swift; sourceTree = "<group>"; };
+		F149B51689CCE7028A792E7D /* AudioMetadataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioMetadataProvider.swift; sourceTree = "<group>"; };
+		F3E8763C8E2907474D5564A4 /* ActionGroupStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionGroupStore.swift; sourceTree = "<group>"; };
+		F61D2799BB7D0C6461C751AC /* MetadataLookupSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetadataLookupSheet.swift; sourceTree = "<group>"; };
+		FD4AE8458A4EC1A752A2D8EE /* AutoNumberingSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoNumberingSheet.swift; sourceTree = "<group>"; };
+		FE71C196FD5E06B25EC0FDBB /* LibraryCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryCommands.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		90899D8C64CE6B04DF1C6422 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5273C6DF58665AC041BC2A27 /* TagMasonCore.framework in Frameworks */,
+				9269F3567D5D30C3EE40D7A1 /* TagLibSwift in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A6390E9AEA6E6C5D522C5B51 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F3C11BFEEE1381A44784BF5A /* ID3TagEditor in Frameworks */,
+				638274288CBEA8D3BEF7DF04 /* TagLibSwift in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E09879E7953A5542528F98A7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				78236D065193006166B0D0A9 /* TagMasonCore.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1775FCD7F15017D5A7ED2CF5 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F3E8763C8E2907474D5564A4 /* ActionGroupStore.swift */,
+				9278E189A0E4EC799B2D67D1 /* AppPreferences.swift */,
+				06BA89FFC289B0574B34AD4F /* AudioPlaybackController.swift */,
+				FE71C196FD5E06B25EC0FDBB /* LibraryCommands.swift */,
+				5AFBECCFE931F60B647D447B /* TagMasonApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		2137C979BFF0EF20F31B573C /* Licenses */ = {
+			isa = PBXGroup;
+			children = (
+				62E9813E413948D2F665B514 /* ID3TagEditor-MIT.txt */,
+				08EE47D7520C888E0AF7B799 /* TagLib-LGPL-2.1.txt */,
+				7CE36CCF78BF7A1CFD1205E8 /* TagLibSwift-MIT.txt */,
+			);
+			path = Licenses;
+			sourceTree = "<group>";
+		};
+		2263CF916CCDEE5437DB9BCB /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4B7FB6F28CD87A6778529A72 /* TagMason.app */,
+				D1EED16D6CE0BFFC09AC03A8 /* TagMasonCore.framework */,
+				266CAF02623C2C250A56B3EA /* TagMasonTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		309E7EA12E0B1D1356FCB2A6 /* Metadata */ = {
+			isa = PBXGroup;
+			children = (
+				F149B51689CCE7028A792E7D /* AudioMetadataProvider.swift */,
+				C9D9500F31E44E588D9E5D33 /* AudioMetadataWriter.swift */,
+				A53ACE27B763CB06BC40005E /* ID3MetadataReader.swift */,
+				83D697C9A7B602CB83221794 /* ID3SupplementalTextReader.swift */,
+				796C1E7E2EFB91A20BC4310E /* MP3MetadataProvider.swift */,
+				4583F14AD5A537726846AE0C /* MP4MetadataProvider.swift */,
+				1E1563B91749BDDBF708159A /* SafeMP3MetadataWriter.swift */,
+				C9EE72633EB7A77F99633623 /* SafeMP4MetadataWriter.swift */,
+			);
+			path = Metadata;
+			sourceTree = "<group>";
+		};
+		4119BAEA9B92614A98611D9E /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A9E320860B97F1EF907AEF82 /* AudioFile.swift */,
+				502788580EDE94549A61972C /* AudioMetadata.swift */,
+				C07B2E3EB5428F277DF86D49 /* EmbeddedArtwork.swift */,
+				1961A1A951DDE10FDCDA4576 /* PendingChanges.swift */,
+				54A665B2B196748C18807AD7 /* SupportedMediaFormat.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		49239F7BC97324C416CA15C7 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				10954A99E3CD2233392BE169 /* ActionGroupEngine.swift */,
+				8FD2665978F1E51AFAA8524E /* LibraryFiltering.swift */,
+				874702036F6FCD342A6EFEBC /* MetadataLookupService.swift */,
+				CCC6CF81FB41766302AB4692 /* MetadataScanner.swift */,
+				01435D5A32B91A9C2A380B66 /* MetadataToolEngines.swift */,
+				1E3C433AF646F9B628AB4C41 /* MP3DiscoveryService.swift */,
+				5BFC8AA01B1E86E787864677 /* SafeFileRenamer.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		53B712389F019A1F26537CCF /* TagMasonTests */ = {
+			isa = PBXGroup;
+			children = (
+				DBEF0DBDE08AC41FAF7F819D /* LibraryFilteringTests.swift */,
+				4C702FE5841A7B9381DA4E6C /* MetadataLookupServiceTests.swift */,
+				BDACA1D8D2CE4AAB315CCE55 /* MP3MetadataProviderTests.swift */,
+				E4375E28E31BC79C4708DEFF /* MP4MetadataTests.swift */,
+				770C86BE225D1BB8AF6170AB /* PowerToolEngineTests.swift */,
+				C5201C99560D74D12BEA8A62 /* Fixtures */,
+			);
+			path = TagMasonTests;
+			sourceTree = "<group>";
+		};
+		726E19D6AD618801FDC1A1A7 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				18D139F1513E7522F9A244E8 /* ActionGroupsSheet.swift */,
+				5925BC3383CCE27B71C9B4DF /* ArtworkEditor.swift */,
+				FD4AE8458A4EC1A752A2D8EE /* AutoNumberingSheet.swift */,
+				E57335C367B8FF6E9B40A05A /* FilenameToTagSheet.swift */,
+				A3CB034AAD134D523E5AEF3E /* LibraryView.swift */,
+				F61D2799BB7D0C6461C751AC /* MetadataLookupSheet.swift */,
+				B7A9C2FEBE06A669D08CEAA0 /* SelectionInspector.swift */,
+				150A60F9571CB5DE906E6C15 /* SettingsView.swift */,
+				F08DA950B8A17164650F4529 /* TagMasonDesign.swift */,
+				B6B2BAFCB0EA10F77223E170 /* TagToFilenameSheet.swift */,
+				E162A33DC50434C9B8CAED73 /* TextActionsSheet.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		774CC5312A9A4E0DC994D2CD /* TagMason */ = {
+			isa = PBXGroup;
+			children = (
+				0663E772F8A19A983C1BD0F4 /* Assets.xcassets */,
+				8538B721C402DE71E77673D9 /* Info.plist */,
+				852EC52D732EF50B11F27E54 /* TagMason.entitlements */,
+				1775FCD7F15017D5A7ED2CF5 /* App */,
+				309E7EA12E0B1D1356FCB2A6 /* Metadata */,
+				4119BAEA9B92614A98611D9E /* Models */,
+				BD0E7ECDA05DD0AF2BEB70E2 /* Resources */,
+				49239F7BC97324C416CA15C7 /* Services */,
+				B1BCBAF5D99D7DE5CF2D785E /* ViewModels */,
+				726E19D6AD618801FDC1A1A7 /* Views */,
+			);
+			path = TagMason;
+			sourceTree = "<group>";
+		};
+		A75973CF72FE9A91C1621BC7 = {
+			isa = PBXGroup;
+			children = (
+				774CC5312A9A4E0DC994D2CD /* TagMason */,
+				53B712389F019A1F26537CCF /* TagMasonTests */,
+				2263CF916CCDEE5437DB9BCB /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B1BCBAF5D99D7DE5CF2D785E /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				17AC31280F0F3D1487EDCD77 /* LibraryViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		BD0E7ECDA05DD0AF2BEB70E2 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				66001BFB68BDFFFEF2F6CB2A /* Third-Party Notices.txt */,
+				2137C979BFF0EF20F31B573C /* Licenses */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		C5201C99560D74D12BEA8A62 /* Fixtures */ = {
+			isa = PBXGroup;
+			children = (
+				28E1309E037D19A63A2B6669 /* music-video.mp4 */,
+			);
+			path = Fixtures;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2B2DD86A8050F865E0EC286E /* TagMason */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EE8C038C41E513C0D6DCEECA /* Build configuration list for PBXNativeTarget "TagMason" */;
+			buildPhases = (
+				690F8FD497E02761267E094E /* Sources */,
+				04CA3E996981E73BE1A47A45 /* Resources */,
+				E09879E7953A5542528F98A7 /* Frameworks */,
+				4C6D907F7E54BBE172F1D934 /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3DBA81CCD68BB313CDE79848 /* PBXTargetDependency */,
+			);
+			name = TagMason;
+			packageProductDependencies = (
+			);
+			productName = TagMason;
+			productReference = 4B7FB6F28CD87A6778529A72 /* TagMason.app */;
+			productType = "com.apple.product-type.application";
+		};
+		4745E65F32E9CD9AE4EC4C1A /* TagMasonTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D8F5996B5B672A742BC041CE /* Build configuration list for PBXNativeTarget "TagMasonTests" */;
+			buildPhases = (
+				9EAB56D5E0F0FDD1918FFE52 /* Sources */,
+				E87CBB54C9899381C279617F /* Resources */,
+				90899D8C64CE6B04DF1C6422 /* Frameworks */,
+				C1E67741264D51469458732B /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C0C32CE98DB35ED50F5E7FA8 /* PBXTargetDependency */,
+			);
+			name = TagMasonTests;
+			packageProductDependencies = (
+				7FFA3DE6AD83E24788A8D93E /* TagLibSwift */,
+			);
+			productName = TagMasonTests;
+			productReference = 266CAF02623C2C250A56B3EA /* TagMasonTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		BA77B4F5989E5B01C305CCA5 /* TagMasonCore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0FF846E5076AB349B2E0739F /* Build configuration list for PBXNativeTarget "TagMasonCore" */;
+			buildPhases = (
+				847269F15960E585FEE28F04 /* Sources */,
+				A6390E9AEA6E6C5D522C5B51 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TagMasonCore;
+			packageProductDependencies = (
+				FCF973A534EA41F16D19FFD1 /* ID3TagEditor */,
+				48544F97599305FBB44DE124 /* TagLibSwift */,
+			);
+			productName = TagMasonCore;
+			productReference = D1EED16D6CE0BFFC09AC03A8 /* TagMasonCore.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0F332C81D1EE6AA966E75B40 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					2B2DD86A8050F865E0EC286E = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = CDFCFBB770ECF615BE0B33F6 /* Build configuration list for PBXProject "TagMason" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = A75973CF72FE9A91C1621BC7;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				5A65A2C5484745DB775863D8 /* XCRemoteSwiftPackageReference "ID3TagEditor" */,
+				74FD44B83421080DEA706154 /* XCRemoteSwiftPackageReference "TagLibSwift" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 2263CF916CCDEE5437DB9BCB /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				2B2DD86A8050F865E0EC286E /* TagMason */,
+				BA77B4F5989E5B01C305CCA5 /* TagMasonCore */,
+				4745E65F32E9CD9AE4EC4C1A /* TagMasonTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		04CA3E996981E73BE1A47A45 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				51332B14DD0C9F54F9F51C72 /* Assets.xcassets in Resources */,
+				0AB1153B392462ADAF5DB441 /* ID3TagEditor-MIT.txt in Resources */,
+				BC5DC392932777A91CFDD84F /* TagLib-LGPL-2.1.txt in Resources */,
+				8CF14F6D00E0805D20CDBF79 /* TagLibSwift-MIT.txt in Resources */,
+				8B3D64836F8BBC59503B43F9 /* Third-Party Notices.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E87CBB54C9899381C279617F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1320F8AF0D26E40EF3FDB2C0 /* music-video.mp4 in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		690F8FD497E02761267E094E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				748455EF2644BAFB60ABB660 /* ActionGroupStore.swift in Sources */,
+				AEA0C8D26506698830A4901E /* ActionGroupsSheet.swift in Sources */,
+				653068E8AC2746453BF28FBA /* AppPreferences.swift in Sources */,
+				78F96E1E37CB90CAC6522948 /* ArtworkEditor.swift in Sources */,
+				5524BA35A2426645E0C22B5F /* AudioPlaybackController.swift in Sources */,
+				4D1ABA55F4F6D5CD3DFD343F /* AutoNumberingSheet.swift in Sources */,
+				76A14114D0C8B5C0D911A79E /* FilenameToTagSheet.swift in Sources */,
+				F503EA5DC5160F910788CC0B /* LibraryCommands.swift in Sources */,
+				C8905F4C5FCCEA1413BAB086 /* LibraryView.swift in Sources */,
+				9D47E6ED1F170D62B118F216 /* LibraryViewModel.swift in Sources */,
+				EFB1E61FEFDBD761DFBB2105 /* MetadataLookupSheet.swift in Sources */,
+				95C48B28316AE3A7A83B5669 /* SelectionInspector.swift in Sources */,
+				CB0A24E98DB57F8AE2E91183 /* SettingsView.swift in Sources */,
+				F1987B2C4EDAE68B68765754 /* TagMasonApp.swift in Sources */,
+				5CDA8E1F6481D16DDE05D49F /* TagMasonDesign.swift in Sources */,
+				2BFF017E42ACF46798EE7ED8 /* TagToFilenameSheet.swift in Sources */,
+				5AAF044ED06082F132AD4E3D /* TextActionsSheet.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		847269F15960E585FEE28F04 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				43C67890F86A50B6F3E72EAA /* ActionGroupEngine.swift in Sources */,
+				D438044EE59EEE16F8B28275 /* AudioFile.swift in Sources */,
+				6648B6B257669A2609AB8F12 /* AudioMetadata.swift in Sources */,
+				9DB4154FD399BD0D51143FF2 /* AudioMetadataProvider.swift in Sources */,
+				AEF91F91DA3AD9C399F5176D /* AudioMetadataWriter.swift in Sources */,
+				AA4A112B91432E6EBE69FE7A /* EmbeddedArtwork.swift in Sources */,
+				54F4F5804D64AD738606C389 /* ID3MetadataReader.swift in Sources */,
+				E33965ABA3C600089E3F13F6 /* ID3SupplementalTextReader.swift in Sources */,
+				F820B9A77A67DB35887DB2AB /* LibraryFiltering.swift in Sources */,
+				BF3653E168452CC59BD08C2A /* MP3DiscoveryService.swift in Sources */,
+				DDEDD6F9DFFDB47B301108E3 /* MP3MetadataProvider.swift in Sources */,
+				74DBC35C10AD02BCB9AC6AFA /* MP4MetadataProvider.swift in Sources */,
+				27ABFA14D099E4D1EDAE620F /* MetadataLookupService.swift in Sources */,
+				ACF96865B78EC2809A93F3A9 /* MetadataScanner.swift in Sources */,
+				B7BD02C9BFC0CB2DDCD0EBA9 /* MetadataToolEngines.swift in Sources */,
+				659C40BED77775C315475037 /* PendingChanges.swift in Sources */,
+				184B84F6D687DE7B20EA08C9 /* SafeFileRenamer.swift in Sources */,
+				1DDBADBA20F0391E54788725 /* SafeMP3MetadataWriter.swift in Sources */,
+				34BEC50946B4513FF1988E28 /* SafeMP4MetadataWriter.swift in Sources */,
+				298996B5FBA3266E49BD3A40 /* SupportedMediaFormat.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9EAB56D5E0F0FDD1918FFE52 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B62E9844519C101C2AD7DA5A /* LibraryFilteringTests.swift in Sources */,
+				AD65AF8F3D36C29008FF35EA /* MP3MetadataProviderTests.swift in Sources */,
+				D6F3EFF210C4CAF4D9CD07FA /* MP4MetadataTests.swift in Sources */,
+				39310324F0E6D24F998F20DB /* MetadataLookupServiceTests.swift in Sources */,
+				567C7F71D454206721889E0C /* PowerToolEngineTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3DBA81CCD68BB313CDE79848 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BA77B4F5989E5B01C305CCA5 /* TagMasonCore */;
+			targetProxy = A138A5BF473379255BA4421E /* PBXContainerItemProxy */;
+		};
+		C0C32CE98DB35ED50F5E7FA8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BA77B4F5989E5B01C305CCA5 /* TagMasonCore */;
+			targetProxy = DBE5599FCB83B64046806454 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		346E629B4DAA70C36A50ADCB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ryan.TagMasonCore;
+				PRODUCT_NAME = TagMasonCore;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_OBJC_INTEROP_MODE = objcxx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Debug;
+		};
+		48207BAFE258AD68BCBDE59B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 9;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.3.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		6472A98050D0CF60BC70D86B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_ENTITLEMENTS = TagMason/TagMason.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TagMason/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ryan.TagMason;
+				PRODUCT_NAME = TagMason;
+				SDKROOT = macosx;
+				SWIFT_OBJC_INTEROP_MODE = objcxx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+			};
+			name = Release;
+		};
+		6DC14B7F7B061C50FAC112E1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ryan.TagMasonTests;
+				SDKROOT = macosx;
+				SWIFT_OBJC_INTEROP_MODE = objcxx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+			};
+			name = Debug;
+		};
+		7959A7F53ED35F8B5949DA4F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 9;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.3.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		94B9A0A8AA39706DA9041F6C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ryan.TagMasonTests;
+				SDKROOT = macosx;
+				SWIFT_OBJC_INTEROP_MODE = objcxx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+			};
+			name = Release;
+		};
+		B5942B7FE14AB77E2C75AA8E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_ENTITLEMENTS = TagMason/TagMason.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TagMason/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ryan.TagMason;
+				PRODUCT_NAME = TagMason;
+				SDKROOT = macosx;
+				SWIFT_OBJC_INTEROP_MODE = objcxx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+			};
+			name = Debug;
+		};
+		B73D919D9C10450719A0F6C6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ryan.TagMasonCore;
+				PRODUCT_NAME = TagMasonCore;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_OBJC_INTEROP_MODE = objcxx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0FF846E5076AB349B2E0739F /* Build configuration list for PBXNativeTarget "TagMasonCore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				346E629B4DAA70C36A50ADCB /* Debug */,
+				B73D919D9C10450719A0F6C6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CDFCFBB770ECF615BE0B33F6 /* Build configuration list for PBXProject "TagMason" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7959A7F53ED35F8B5949DA4F /* Debug */,
+				48207BAFE258AD68BCBDE59B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D8F5996B5B672A742BC041CE /* Build configuration list for PBXNativeTarget "TagMasonTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6DC14B7F7B061C50FAC112E1 /* Debug */,
+				94B9A0A8AA39706DA9041F6C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EE8C038C41E513C0D6DCEECA /* Build configuration list for PBXNativeTarget "TagMason" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B5942B7FE14AB77E2C75AA8E /* Debug */,
+				6472A98050D0CF60BC70D86B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		5A65A2C5484745DB775863D8 /* XCRemoteSwiftPackageReference "ID3TagEditor" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/chicio/ID3TagEditor.git";
+			requirement = {
+				kind = exactVersion;
+				version = 5.5.0;
+			};
+		};
+		74FD44B83421080DEA706154 /* XCRemoteSwiftPackageReference "TagLibSwift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/jeonghi/TagLibSwift.git";
+			requirement = {
+				kind = exactVersion;
+				version = "0.2.0-rc.1";
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		48544F97599305FBB44DE124 /* TagLibSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 74FD44B83421080DEA706154 /* XCRemoteSwiftPackageReference "TagLibSwift" */;
+			productName = TagLibSwift;
+		};
+		7FFA3DE6AD83E24788A8D93E /* TagLibSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 74FD44B83421080DEA706154 /* XCRemoteSwiftPackageReference "TagLibSwift" */;
+			productName = TagLibSwift;
+		};
+		FCF973A534EA41F16D19FFD1 /* ID3TagEditor */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A65A2C5484745DB775863D8 /* XCRemoteSwiftPackageReference "ID3TagEditor" */;
+			productName = ID3TagEditor;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 0F332C81D1EE6AA966E75B40 /* Project object */;
+}

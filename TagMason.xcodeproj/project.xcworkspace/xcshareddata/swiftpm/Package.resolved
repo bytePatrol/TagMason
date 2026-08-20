@@ -1,0 +1,24 @@
+{
+  "originHash" : "0a2e9536a68edb5a399dcfc08eccb61f2a046f9ff600eca6ab773dfc79dbad1b",
+  "pins" : [
+    {
+      "identity" : "id3tageditor",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/chicio/ID3TagEditor.git",
+      "state" : {
+        "revision" : "e08dd0118d4418900ac3b8f621a6b3d24ae5416f",
+        "version" : "5.5.0"
+      }
+    },
+    {
+      "identity" : "taglibswift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/jeonghi/TagLibSwift.git",
+      "state" : {
+        "revision" : "a36e48f43a4cea1fd41baa0c90acdb6f35444800",
+        "version" : "0.2.0-rc.1"
+      }
+    }
+  ],
+  "version" : 3
+}
