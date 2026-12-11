@@ -16,8 +16,8 @@ settings:
   base:
     SWIFT_VERSION: "6.0"
     MACOSX_DEPLOYMENT_TARGET: "14.0"
-    MARKETING_VERSION: "1.3.0"
-    CURRENT_PROJECT_VERSION: "9"
+    MARKETING_VERSION: "1.3.1"
+    CURRENT_PROJECT_VERSION: "10"
     ENABLE_USER_SCRIPT_SANDBOXING: YES
 targets:
   TagMasonCore:
@@ -68,6 +68,16 @@ targets:
         SWIFT_STRICT_CONCURRENCY: complete
         SWIFT_OBJC_INTEROP_MODE: objcxx
         ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+      configs:
+        # Distribution signing (see docs/APPLE_SIGNING_AND_NOTARIZATION.md).
+        # Debug keeps automatic local signing for development and tests.
+        # Building Release without this identity: pass CODE_SIGNING_ALLOWED=NO.
+        Release:
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: "Developer ID Application"
+          DEVELOPMENT_TEAM: M3NJQ46ZD5
+          OTHER_CODE_SIGN_FLAGS: "--timestamp"
+          CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
   TagMasonTests:
     type: bundle.unit-test
     platform: macOS
