@@ -38,9 +38,11 @@ For MP3 files, untouched ID3 frames are retained. For MP4 files, TagMason valida
 
 ## Install
 
-1. Download `TagMason-1.3.0.dmg` from the [latest release](https://github.com/bytePatrol/TagMason/releases/latest).
+1. Download `TagMason-1.3.1.dmg` from the [latest release](https://github.com/bytePatrol/TagMason/releases/latest).
 2. Open the disk image and drag **TagMason** to **Applications**.
 3. Open TagMason, then add MP3 or MP4 files, a folder, or drag media onto the window.
+
+TagMason is signed with a Developer ID certificate and notarized by Apple, so it opens normally with Gatekeeper enabled—no security workarounds are needed.
 
 The first save to a user-selected location may prompt macOS for folder access. That permission is used only to safely update files you select.
 
@@ -62,7 +64,7 @@ xcodebuild -project TagMason.xcodeproj -scheme TagMason \
   -destination 'platform=macOS,arch=arm64' test CODE_SIGNING_ALLOWED=NO
 ```
 
-Open `TagMason.xcodeproj` in Xcode to run the app. Building a distributable signed app requires your own Apple Development signing identity.
+Open `TagMason.xcodeproj` in Xcode to run the app. Debug builds use local signing. The Release configuration is pinned to the project's Developer ID identity; to build Release without it, pass `CODE_SIGNING_ALLOWED=NO` or substitute your own signing settings. Official releases are produced with `scripts/release-macos.sh` following [docs/APPLE_SIGNING_AND_NOTARIZATION.md](docs/APPLE_SIGNING_AND_NOTARIZATION.md).
 
 ## Format support
 
