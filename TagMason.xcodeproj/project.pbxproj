@@ -150,6 +150,7 @@
 		C9EE72633EB7A77F99633623 /* SafeMP4MetadataWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafeMP4MetadataWriter.swift; sourceTree = "<group>"; };
 		CCC6CF81FB41766302AB4692 /* MetadataScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetadataScanner.swift; sourceTree = "<group>"; };
 		D1EED16D6CE0BFFC09AC03A8 /* TagMasonCore.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = TagMasonCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		D2F7E51496CE60FC84DEF9B9 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 		DBEF0DBDE08AC41FAF7F819D /* LibraryFilteringTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryFilteringTests.swift; sourceTree = "<group>"; };
 		E162A33DC50434C9B8CAED73 /* TextActionsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextActionsSheet.swift; sourceTree = "<group>"; };
 		E4375E28E31BC79C4708DEFF /* MP4MetadataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MP4MetadataTests.swift; sourceTree = "<group>"; };
@@ -316,6 +317,7 @@
 		A75973CF72FE9A91C1621BC7 = {
 			isa = PBXGroup;
 			children = (
+				EBE8C54E28B23F8D821A491C /* Config */,
 				774CC5312A9A4E0DC994D2CD /* TagMason */,
 				53B712389F019A1F26537CCF /* TagMasonTests */,
 				2263CF916CCDEE5437DB9BCB /* Products */,
@@ -345,6 +347,14 @@
 				28E1309E037D19A63A2B6669 /* music-video.mp4 */,
 			);
 			path = Fixtures;
+			sourceTree = "<group>";
+		};
+		EBE8C54E28B23F8D821A491C /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				D2F7E51496CE60FC84DEF9B9 /* Signing.xcconfig */,
+			);
+			path = Config;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -639,15 +649,14 @@
 		};
 		6472A98050D0CF60BC70D86B /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = D2F7E51496CE60FC84DEF9B9 /* Signing.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CODE_SIGN_ENTITLEMENTS = TagMason/TagMason.entitlements;
-				CODE_SIGN_IDENTITY = "Developer ID Application";
 				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				DEVELOPMENT_TEAM = M3NJQ46ZD5;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;

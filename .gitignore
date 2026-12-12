@@ -6,3 +6,5 @@ build/
 xcuserdata/
 .swiftpm/
 release/
+Config/Signing.local.xcconfig
+scripts/release.local.env

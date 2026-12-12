@@ -25,14 +25,14 @@
 #   EXPECTED_BUILD      CFBundleVersion
 #   EXPECTED_ARCHS      default "arm64 x86_64" (universal)
 #   EXPECTED_MIN_MACOS  default 14.0
-#   APPLE_TEAM_ID       default M3NJQ46ZD5
+#   APPLE_TEAM_ID       required; from the environment or the git-ignored
+#                       scripts/release.local.env (see release.local.env.example)
 #   LAUNCH_SECONDS      smoke-test run time, default 8
 #
 # Exits non-zero on the first failed gate. Never modifies the artifact under test.
 #
 set -euo pipefail
 
-: "${APPLE_TEAM_ID:=M3NJQ46ZD5}"
 : "${EXPECTED_BUNDLE_ID:=com.ryan.TagMason}"
 : "${EXPECTED_VERSION:=}"
 : "${EXPECTED_BUILD:=}"
@@ -40,6 +40,10 @@ set -euo pipefail
 : "${EXPECTED_MIN_MACOS:=14.0}"
 : "${LAUNCH_SECONDS:=8}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=scripts/release-env.sh
+source "$SCRIPT_DIR/release-env.sh"
+load_release_env
+require_release_env APPLE_TEAM_ID
 ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 REVIEWED_ENTITLEMENTS="$ROOT/TagMason/TagMason.entitlements"
 APP_NAME="TagMason"

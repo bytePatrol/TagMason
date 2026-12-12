@@ -70,14 +70,16 @@ targets:
         ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
       configs:
         # Distribution signing (see docs/APPLE_SIGNING_AND_NOTARIZATION.md).
+        # DEVELOPMENT_TEAM and CODE_SIGN_IDENTITY come from Config/Signing.xcconfig,
+        # which includes the git-ignored Config/Signing.local.xcconfig.
         # Debug keeps automatic local signing for development and tests.
-        # Building Release without this identity: pass CODE_SIGNING_ALLOWED=NO.
+        # Building Release without the local config: pass CODE_SIGNING_ALLOWED=NO.
         Release:
           CODE_SIGN_STYLE: Manual
-          CODE_SIGN_IDENTITY: "Developer ID Application"
-          DEVELOPMENT_TEAM: M3NJQ46ZD5
           OTHER_CODE_SIGN_FLAGS: "--timestamp"
           CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+    configFiles:
+      Release: Config/Signing.xcconfig
   TagMasonTests:
     type: bundle.unit-test
     platform: macOS
