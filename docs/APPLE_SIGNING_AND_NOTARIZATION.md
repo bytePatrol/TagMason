@@ -1,6 +1,6 @@
 # Apple Signing and Notarization — macOS Release Standard
 
-**Version:** 1.0 | **Verified baseline:** December 8, 2026 | **Owner:** Ryan Lenahan
+**Version:** 1.0 | **Verified baseline:** December 8, 2026 | **Owner:** project owner
 
 ## 1. Mission and agent instructions
 
@@ -14,14 +14,19 @@ An explicit owner request to produce a signed/notarized release authorizes that 
 
 ## 2. Verified owner configuration
 
+Owner-specific values are **not committed**. They live in two git-ignored local files on the release host, created from the committed `.example` templates:
+
+- `scripts/release.local.env` (from `scripts/release.local.env.example`): `CODESIGN_IDENTITY`, `APPLE_TEAM_ID`, `NOTARY_KEYCHAIN_PROFILE`, read by `scripts/release-macos.sh` and `scripts/verify-release.sh`. Environment variables take precedence, and both scripts stop if a required value is missing.
+- `Config/Signing.local.xcconfig` (from `Config/Signing.local.xcconfig.example`): `DEVELOPMENT_TEAM` and `CODE_SIGN_IDENTITY`, included by `Config/Signing.xcconfig` for the app target's Release configuration.
+
 | Setting | Value |
 |---|---|
-| Developer | Ryan Lenahan |
-| Developer Team ID | `M3NJQ46ZD5` |
-| Signing identity | `Developer ID Application: Ryan Lenahan (M3NJQ46ZD5)` |
-| Current certificate SHA-1 fingerprint | `93572E61000DE4E7680724E1511F4FA05B86D93F` |
-| Notary Keychain profile | `APPLE_NOTARY` |
-| Primary release host | `RyansMacStudio` |
+| Developer | `<owner name>` (local config only) |
+| Developer Team ID | `<TEAM_ID>`: `APPLE_TEAM_ID` / `DEVELOPMENT_TEAM` in local config |
+| Signing identity | `Developer ID Application: <owner name> (<TEAM_ID>)`: `CODESIGN_IDENTITY` / `CODE_SIGN_IDENTITY` in local config |
+| Current certificate SHA-1 fingerprint | Check at release time with `security find-identity -v -p codesigning` |
+| Notary Keychain profile | `<notary profile>`: `NOTARY_KEYCHAIN_PROFILE` in local config |
+| Primary release host | The owner's designated signing Mac (not recorded in the repository) |
 | Signing certificate expiry | January 7, 2028 |
 | Membership renewal | December 8, 2027 |
 | Distribution channel | Developer ID, outside Mac App Store |
@@ -29,9 +34,10 @@ An explicit owner request to produce a signed/notarized release authorizes that 
 These are non-secret configuration values. The fingerprint and dates describe the current certificate, not permanent requirements; certificate rotation requires owner approval. Verify the actual identity and team at release time. The private key and app-specific password must remain in Keychain. Do not assume another Mac, VM, remote runner, or service account has access to this identity or profile.
 
 ```bash
-export APPLE_TEAM_ID='M3NJQ46ZD5'
-export CODESIGN_IDENTITY='Developer ID Application: Ryan Lenahan (M3NJQ46ZD5)'
-export NOTARY_KEYCHAIN_PROFILE='APPLE_NOTARY'
+# Normally read from scripts/release.local.env; shown here as placeholders.
+export APPLE_TEAM_ID='<TEAM_ID>'
+export CODESIGN_IDENTITY='Developer ID Application: <owner name> (<TEAM_ID>)'
+export NOTARY_KEYCHAIN_PROFILE='<notary profile>'
 ```
 
 ### Qualification evidence
@@ -40,7 +46,7 @@ On December 8, 2026, a disposable Swift application successfully compiled, signe
 
 - Submission ID: `807b20c6-ef79-4291-8de1-642358360b65`
 - Test artifact: `SigningTest-Notarized.zip`
-- This proves the basic workflow and credentials worked on the Mac Studio; it does not qualify any other application or future release.
+- This proves the basic workflow and credentials worked on the primary release host; it does not qualify any other application or future release.
 
 ## 3. Build modes
 
@@ -119,7 +125,7 @@ This Bash example assumes a fully signed, verified `.app` and a newly created em
 set -euo pipefail
 : "${APP:?Set APP to the staged signed .app}"
 : "${OUT:?Set OUT to an existing empty output directory}"
-: "${NOTARY_KEYCHAIN_PROFILE:=APPLE_NOTARY}"
+: "${NOTARY_KEYCHAIN_PROFILE:?Set NOTARY_KEYCHAIN_PROFILE (see scripts/release.local.env)}"
 [[ -d "$APP" && "$APP" == *.app && -d "$OUT" ]]
 [[ -z "$(ls -A "$OUT")" ]]
 NAME="$(basename "$APP" .app)"
@@ -179,8 +185,8 @@ Notarization does not eliminate normal first-launch confirmations, Full Disk Acc
 Fail closed. Never distribute a failed or unverified artifact. Preserve logs and submission IDs. On a timeout or interrupted wait, query existing submission before considering a new upload:
 
 ```bash
-xcrun notarytool info "$SUBMISSION_ID" --keychain-profile APPLE_NOTARY
-xcrun notarytool log "$SUBMISSION_ID" --keychain-profile APPLE_NOTARY
+xcrun notarytool info "$SUBMISSION_ID" --keychain-profile "$NOTARY_KEYCHAIN_PROFILE"
+xcrun notarytool log "$SUBMISSION_ID" --keychain-profile "$NOTARY_KEYCHAIN_PROFILE"
 ```
 
 | Symptom | Response |
@@ -245,15 +251,15 @@ Store sanitized evidence alongside release artifacts or in an approved evidence 
 
 ## 12. Owner-only setup and recovery reference
 
-Already completed on the Mac Studio; do not repeat unless needed.
+Already completed on the primary release host; do not repeat unless needed.
 
 ```bash
 # Owner runs interactively; never supply password on command line.
-xcrun notarytool store-credentials APPLE_NOTARY \
+xcrun notarytool store-credentials '<notary profile>' \
   --apple-id '<owner Apple ID>' \
-  --team-id 'M3NJQ46ZD5'
+  --team-id '<TEAM_ID>'
 security find-identity -v -p codesigning
-xcrun notarytool history --keychain-profile APPLE_NOTARY
+xcrun notarytool history --keychain-profile '<notary profile>'
 ```
 
 Generate app-specific passwords at https://account.apple.com/ when necessary. Certificate portal: https://developer.apple.com/account/resources/certificates/list . Apple certificate authorities: https://www.apple.com/certificateauthority/ . The original setup required manual CSR issuance and installation of the Developer ID G2 intermediate. Initial account provisioning returned HTTP 403 until activation completed; do not treat that historical issue as a current failure.

@@ -16,10 +16,13 @@
 # Usage:
 #   scripts/release-macos.sh [--skip-tests]
 #
-# Environment (defaults are the owner's verified configuration):
-#   CODESIGN_IDENTITY        Developer ID Application: Ryan Lenahan (M3NJQ46ZD5)
-#   APPLE_TEAM_ID            M3NJQ46ZD5
-#   NOTARY_KEYCHAIN_PROFILE  APPLE_NOTARY   (xcrun notarytool store-credentials)
+# Configuration (required; no defaults are committed). Read from the
+# environment or the git-ignored scripts/release.local.env (copy
+# scripts/release.local.env.example). Xcode's Release signing team/identity
+# come from the git-ignored Config/Signing.local.xcconfig.
+#   CODESIGN_IDENTITY        "Developer ID Application: <name> (<TEAM_ID>)"
+#   APPLE_TEAM_ID            <TEAM_ID>; must match Release DEVELOPMENT_TEAM
+#   NOTARY_KEYCHAIN_PROFILE  profile created by xcrun notarytool store-credentials
 #   ALLOW_DIRTY=1            Permit building from a dirty tree (recorded as DIRTY;
 #                            never use for a distributed release).
 #
@@ -30,13 +33,10 @@
 #
 set -euo pipefail
 
-: "${CODESIGN_IDENTITY:=Developer ID Application: Ryan Lenahan (M3NJQ46ZD5)}"
-: "${APPLE_TEAM_ID:=M3NJQ46ZD5}"
-: "${NOTARY_KEYCHAIN_PROFILE:=APPLE_NOTARY}"
-export APPLE_TEAM_ID
-
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
+# shellcheck source=scripts/release-env.sh
+source "$ROOT/scripts/release-env.sh"
 PROJECT="TagMason.xcodeproj"
 SCHEME="TagMason"
 APP_NAME="TagMason"
@@ -49,6 +49,8 @@ for a in "$@"; do
         *) echo "unknown option: $a" >&2; exit 2 ;;
     esac
 done
+load_release_env
+require_release_env CODESIGN_IDENTITY APPLE_TEAM_ID NOTARY_KEYCHAIN_PROFILE
 
 # Version/build come from the Xcode project (generated from project.yml).
 SETTINGS=$(xcodebuild -project "$PROJECT" -target "$APP_NAME" -configuration Release -showBuildSettings 2>/dev/null)
@@ -57,6 +59,10 @@ VERSION=$(setting MARKETING_VERSION)
 BUILD=$(setting CURRENT_PROJECT_VERSION)
 MIN_MACOS=$(setting MACOSX_DEPLOYMENT_TARGET)
 BUNDLE_ID=$(setting PRODUCT_BUNDLE_IDENTIFIER)
+XCODE_TEAM=$(setting DEVELOPMENT_TEAM)
+XCODE_IDENTITY=$(setting CODE_SIGN_IDENTITY)
+[[ "$XCODE_TEAM" == "$APPLE_TEAM_ID" ]] || { echo "error: Release DEVELOPMENT_TEAM is '${XCODE_TEAM:-unset}', expected APPLE_TEAM_ID; check Config/Signing.local.xcconfig" >&2; exit 1; }
+[[ "$XCODE_IDENTITY" == "Developer ID Application"* ]] || { echo "error: Release CODE_SIGN_IDENTITY is '${XCODE_IDENTITY:-unset}', expected a Developer ID Application identity; check Config/Signing.local.xcconfig" >&2; exit 1; }
 [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && -n "$BUILD" ]] || { echo "error: could not read version/build from $PROJECT" >&2; exit 1; }
 grep -q "MARKETING_VERSION: \"$VERSION\"" project.yml || { echo "error: project.yml MARKETING_VERSION does not match $PROJECT ($VERSION); run xcodegen generate" >&2; exit 1; }
 grep -q "CURRENT_PROJECT_VERSION: \"$BUILD\"" project.yml || { echo "error: project.yml CURRENT_PROJECT_VERSION does not match $PROJECT ($BUILD); run xcodegen generate" >&2; exit 1; }
@@ -83,6 +89,7 @@ step "Preflight"
 {
     echo "release_started_utc=$STAMP"
     echo "project=$APP_NAME version=$VERSION build=$BUILD bundle_id=$BUNDLE_ID min_macos=$MIN_MACOS"
+    echo "xcode_release_signing=team ok, identity ok (from Config/Signing.local.xcconfig)"
     echo "artifacts=$ZIP_NAME $DMG_NAME"
     echo "host=$(scutil --get ComputerName 2>/dev/null || hostname) arch=$(uname -m)"
     sw_vers

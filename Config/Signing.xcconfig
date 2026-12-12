@@ -1,0 +1,12 @@
+// Release signing for the TagMason app target (Developer ID distribution).
+//
+// Owner-specific values are not committed. They come from the git-ignored
+// Config/Signing.local.xcconfig; copy Config/Signing.local.xcconfig.example and
+// fill it in on the release host. Without that file, Release signing has no team
+// or identity and fails. To build Release unsigned, pass CODE_SIGNING_ALLOWED=NO.
+// See docs/APPLE_SIGNING_AND_NOTARIZATION.md.
+
+DEVELOPMENT_TEAM =
+CODE_SIGN_IDENTITY =
+
+#include? "Signing.local.xcconfig"
