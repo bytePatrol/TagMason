@@ -38,7 +38,7 @@ For MP3 files, untouched ID3 frames are retained. For MP4 files, TagMason valida
 
 ## Install
 
-1. Download `TagMason-1.3.1.dmg` from the [latest release](https://github.com/bytePatrol/TagMason/releases/latest).
+1. Download `TagMason-1.3.2.dmg` from the [latest release](https://github.com/bytePatrol/TagMason/releases/latest).
 2. Open the disk image and drag **TagMason** to **Applications**.
 3. Open TagMason, then add MP3 or MP4 files, a folder, or drag media onto the window.
 
