@@ -1,0 +1,93 @@
+{
+  "created": "2026-12-14T17:36:01.351Z",
+  "count": 11,
+  "offset": 0,
+  "recordings": [
+    {
+      "id": "320a8f7b-9035-49f9-b32c-c92546d395b9",
+      "score": 100,
+      "title": "Patient Zero",
+      "length": 226000,
+      "disambiguation": "Dolby Atmos mix",
+      "first-release-date": "2026-09-25",
+      "artist-credit": [
+        {
+          "name": "Taylor Swift"
+        }
+      ],
+      "releases": [
+        {
+          "id": "0f313a61-244e-4fca-a7be-0dbaa7b60d9e",
+          "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+          "artist-credit-id": "be43a311-cd0b-3958-9a21-3a5c49f94534",
+          "count": 1,
+          "title": "Patient Zero",
+          "status": "Official",
+          "disambiguation": "Dolby Atmos mix",
+          "artist-credit": [
+            {
+              "name": "Taylor Swift",
+              "artist": {
+                "id": "20244d07-534f-4eff-b4d4-930878889970",
+                "name": "Taylor Swift",
+                "sort-name": "Swift, Taylor"
+              }
+            }
+          ],
+          "release-group": {
+            "id": "fff13428-882c-40dc-ae63-e11221d50bb5",
+            "type-id": "d6038452-8ee0-3f68-affc-2de9a1ede0b9",
+            "primary-type-id": "d6038452-8ee0-3f68-affc-2de9a1ede0b9",
+            "title": "Patient Zero",
+            "primary-type": "Single"
+          },
+          "date": "2026-10-16",
+          "country": "XW",
+          "release-events": [
+            {
+              "date": "2026-10-16",
+              "area": {
+                "id": "525d4e18-3d00-31b9-a58b-a146a916de8f",
+                "name": "[Worldwide]",
+                "sort-name": "[Worldwide]",
+                "iso-3166-1-codes": [
+                  "XW"
+                ]
+              }
+            }
+          ],
+          "track-count": 3,
+          "media": [
+            {
+              "id": "25d0ce53-93a9-4f23-bbb0-5557065c726f",
+              "position": 1,
+              "format": "Digital Media",
+              "track": [
+                {
+                  "id": "3ae9a037-6b8f-4457-bd40-8a736886cc0a",
+                  "number": "1",
+                  "title": "Patient Zero",
+                  "length": 226000
+                }
+              ],
+              "track-count": 3,
+              "track-offset": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6298012b-76be-4b7c-a03d-231663e1fe25",
+      "score": 100,
+      "title": "Patient Zero",
+      "length": 250000,
+      "disambiguation": "extended intro",
+      "artist-credit": [
+        {
+          "name": "Taylor Swift"
+        }
+      ]
+    }
+  ]
+}
