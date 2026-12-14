@@ -148,6 +148,7 @@ public enum MetadataLookupError: LocalizedError, Sendable, Equatable {
     case noConfidentMatch
     case invalidResponse
     case serviceUnavailable(Int)
+    case invalidJSON
     case invalidData
 
     public var errorDescription: String? {
@@ -157,7 +158,9 @@ public enum MetadataLookupError: LocalizedError, Sendable, Equatable {
         case .trackNotFound: "That release does not contain a track matching this file's title."
         case .noConfidentMatch: "No catalog match was found. Use Override to pick a MusicBrainz release manually."
         case .invalidResponse: "The metadata service returned an invalid response."
+        case .serviceUnavailable(503): "The metadata service is temporarily unavailable (HTTP 503). Try again shortly."
         case .serviceUnavailable(let status): "The metadata service returned HTTP \(status)."
+        case .invalidJSON: "The metadata service returned a response that wasn’t valid JSON."
         case .invalidData: "The metadata service returned unreadable data."
         }
     }
@@ -391,6 +394,8 @@ public struct MetadataLookupService: Sendable {
             if http.statusCode == 200 {
                 do {
                     return try JSONDecoder().decode(Response.self, from: data)
+                } catch DecodingError.dataCorrupted(let context) where context.codingPath.isEmpty {
+                    throw MetadataLookupError.invalidJSON
                 } catch {
                     throw MetadataLookupError.invalidData
                 }
@@ -478,7 +483,7 @@ public struct MetadataLookupService: Sendable {
     }
 
     private func bestRelease(for recording: Recording, requestedTitle: String) -> ReleaseChoice? {
-        recording.releases.compactMap { release -> ReleaseChoice? in
+        recording.releases?.compactMap { release -> ReleaseChoice? in
             guard let group = release.releaseGroup else { return nil }
             var preference = 0.0
             if release.status?.caseInsensitiveCompare("Official") == .orderedSame { preference += 18 }
@@ -595,7 +600,7 @@ private struct Recording: Decodable {
     let disambiguation: String?
     let firstReleaseDate: String?
     let artistCredit: [ArtistCredit]
-    let releases: [Release]
+    let releases: [Release]?
 
     var artistDisplay: String {
         artistCredit.map { $0.name + ($0.joinPhrase ?? "") }.joined()

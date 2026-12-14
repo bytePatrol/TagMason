@@ -3,6 +3,61 @@ import Testing
 @testable import TagMasonCore
 
 struct MetadataLookupServiceTests {
+    @Test("Lookup keeps usable MusicBrainz matches when a recording has no releases")
+    func lookupWithUnreleasedRecording() async throws {
+        // Excerpt from a MusicBrainz search response, with one usable result and one without releases.
+        let fixture = try #require(Bundle(for: MusicBrainzFixtureBundleToken.self)
+            .url(forResource: "musicbrainz-patient-zero", withExtension: "json"))
+        let data = try Data(contentsOf: fixture)
+        let service = MetadataLookupService(
+            rateLimiter: MusicBrainzRateLimiter(minimumInterval: 0)
+        ) { request in
+            let url = try #require(request.url)
+            if url.path == "/ws/2/recording" {
+                #expect(URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems == [
+                    URLQueryItem(name: "query", value: "recording:\"Patient Zero\" AND artist:\"Taylor Swift\""),
+                    URLQueryItem(name: "fmt", value: "json"),
+                    URLQueryItem(name: "limit", value: "10")
+                ])
+                #expect(request.value(forHTTPHeaderField: "Accept") == "application/json")
+                #expect(request.value(forHTTPHeaderField: "User-Agent")?.hasPrefix("TagMason/") == true)
+                return (data, Self.response(url: url, status: 200))
+            }
+            return (Data(), Self.response(url: url, status: 404))
+        }
+
+        let match = try await service.lookup(artist: "Taylor Swift", title: "Patient Zero", duration: 226)
+        #expect(match.recordingID == "320a8f7b-9035-49f9-b32c-c92546d395b9")
+        #expect(match.artist == "Taylor Swift")
+        #expect(match.title == "Patient Zero")
+        #expect(match.album == "Patient Zero")
+    }
+
+    @Test("Lookup reports invalid JSON separately from HTTP errors", arguments: [200, 403, 503])
+    func lookupReportsResponseError(status: Int) async {
+        let service = MetadataLookupService(
+            rateLimiter: MusicBrainzRateLimiter(minimumInterval: 0)
+        ) { request in
+            let url = try #require(request.url)
+            let response = try #require(HTTPURLResponse(
+                url: url, statusCode: status, httpVersion: "HTTP/1.1",
+                headerFields: ["Content-Type": "text/html", "Retry-After": "0"]
+            ))
+            return (Data("<html><body>Service error</body></html>".utf8), response)
+        }
+        let description = switch status {
+        case 200: "The metadata service returned a response that wasn’t valid JSON."
+        case 503: "The metadata service is temporarily unavailable (HTTP 503). Try again shortly."
+        default: "The metadata service returned HTTP \(status)."
+        }
+        do {
+            _ = try await service.lookup(artist: "Taylor Swift", title: "Patient Zero")
+            Issue.record("Expected the lookup to fail")
+        } catch {
+            #expect(error.localizedDescription == description)
+        }
+    }
+
     @Test("Lookup chooses the canonical release and returns metadata, genre, and artwork")
     func lookupReturnsCompleteMatch() async throws {
         let recorder = LookupRequestRecorder()
@@ -224,6 +279,8 @@ struct MetadataLookupServiceTests {
         "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M/wHwAE/wJ/l7y9WQAAAABJRU5ErkJggg=="
     )!
 }
+
+private final class MusicBrainzFixtureBundleToken {}
 
 private actor LookupRequestRecorder {
     private(set) var requests: [URLRequest] = []
